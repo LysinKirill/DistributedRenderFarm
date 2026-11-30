@@ -302,7 +302,7 @@ CONTENT = [
      "Запрос отклонён с ошибкой валидации, job не создаётся"],
     ["Скачивание до готовности (негативный)", "Незавершённый job", "GET /api/v1/render/{job_id}/download",
      "409, файл не отдаётся"],
-    ["Результат для несуществующего job (негативный)", "Результат для несуществующего job", "Отправка результата воркером",
+    ["Несуществующий job (негативный)", "Результат для несуществующего job", "Отправка результата воркером",
      "Результат отклонён, состояние системы не меняется"],
     ["Доступ к чужим данным (негативный)", "Job другого пользователя", "GET /api/v1/render/{job_id}",
      "403/404, данные не раскрываются"],
@@ -458,7 +458,7 @@ def generate_pdf():
     from reportlab.lib.units import cm
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle
-    from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+    from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer,
@@ -490,10 +490,15 @@ def generate_pdf():
                           spaceBefore=10, spaceAfter=4, keepWithNext=1)
     s_p = ParagraphStyle("p", fontName="TNR", fontSize=12, leading=16,
                          alignment=TA_JUSTIFY, spaceAfter=4)
+    # пункты списков — по левому краю: длинные пути API не растягивают строку пробелами
+    s_li = ParagraphStyle("li", parent=s_p, alignment=TA_LEFT)
     s_td = ParagraphStyle("td", fontName="TNR", fontSize=11, leading=14)
     s_td_b = ParagraphStyle("tdb", fontName="TNR-Bold", fontSize=11, leading=14)
 
     def cell(text, bold=False):
+        # reportlab переносит только по пробелам, поэтому длинный путь API
+        # разбиваем явно: «GET /api/v1/render/{job_id}» + «/download»
+        text = text.replace("{job_id}/download", "{job_id}<br/>/download")
         return Paragraph(text, s_td_b if bold else s_td)
 
     story = [
@@ -511,7 +516,7 @@ def generate_pdf():
             story.append(Paragraph(payload, s_p))
         elif kind == "li":
             story.append(ListFlowable(
-                [ListItem(Paragraph(payload, s_p), leftIndent=18)],
+                [ListItem(Paragraph(payload, s_li), leftIndent=18)],
                 bulletType="bullet", bulletFontName="TNR", bulletFontSize=12,
                 bulletChar="•"))
         elif kind == "table":
@@ -524,9 +529,9 @@ def generate_pdf():
             if headers is TEAM_TABLE[0]:
                 fractions = [0.22, 0.30, 0.48]
             elif ncols == 4:
-                fractions = [0.20, 0.25, 0.22, 0.33]
+                fractions = [0.21, 0.21, 0.29, 0.29]
             elif ncols == 3:
-                fractions = [0.34, 0.22, 0.44]
+                fractions = [0.31, 0.29, 0.40]
             else:
                 fractions = [0.28, 0.72]
             widths = [avail * f for f in fractions]
