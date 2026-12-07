@@ -21,6 +21,7 @@
 - `docs/TechnicalAssignment/TechnicalAssignmentTemplate.pdf` — шаблон ТЗ.
 - `docs/TechnicalAssignment/TechnicalAssignment.{md,docx,pdf}` — заполненное техническое задание (общее для команды, тема — «Распределённая рендер-ферма»). Все три файла генерируются `scripts/generate_technical_assignment.py` — правки вносить в скрипт, не в выходные файлы.
 - `docs/Application/CourseProject_Application_LysinKirill.pdf` — заявление на проект.
+- `docs/Annotation/` — домашняя работа «аннотация, цель и задачи»: документ генерируется `scripts/generate_annotation.py` (выход: `Лысин_Кирилл_Сергеевич_МБРАПС261_Курсовая_Аннотация.{docx,pdf}` (аннотация - по личной части: ядро API и модель данных)); открытые вопросы — `docs/Annotation/OPEN_QUESTIONS.md`.
 
 ## API (обязательные эндпоинты)
 
