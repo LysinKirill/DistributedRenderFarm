@@ -21,6 +21,7 @@
 - `docs/TechnicalAssignment/TechnicalAssignmentTemplate.pdf` — шаблон ТЗ.
 - `docs/TechnicalAssignment/TechnicalAssignment.{md,docx,pdf}` — заполненное техническое задание (общее для команды, тема — «Распределённая рендер-ферма»). Все три файла генерируются `scripts/generate_technical_assignment.py` — правки вносить в скрипт, не в выходные файлы.
 - `docs/Application/CourseProject_Application_LysinKirill.pdf` — заявление на проект.
+- `docs/LiteratureStandardsNote/` — домашняя работа КТ_1_2 «предварительный перечень стандартов и список литературы»: комплект (`01_Пояснительная_записка.pdf`, `02_Литература.csv`, `03_Стандарты.csv`, `04_Журнал_поиска.csv`, `05_Ссылки.bib` + ZIP) генерируется `scripts/generate_literature_note.py`; все DOI англоязычного блока верифицированы через Crossref API; русскоязычный блок добирается вручную по `ELIBRARY_QUERIES.md` (eLibrary недоступен из автоматизированной среды, сырые страницы — в `sources_raw/`, игнорируется git).
 
 ## API (обязательные эндпоинты)
 
