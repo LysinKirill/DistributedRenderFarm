@@ -44,3 +44,6 @@ output/
 # Логи
 *.log
 logs/
+
+# Сырые сохранённые страницы eLibrary (промежуточные данные КТ_1_2)
+docs/LiteratureStandardsNote/sources_raw/
